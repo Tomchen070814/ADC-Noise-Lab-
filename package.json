@@ -1,0 +1,47 @@
+{
+  "name": "adc-noise-lab-windows",
+  "version": "1.0.0",
+  "description": "Local-first ADC waveform, noise, FFT, PSD and ASD analysis workstation",
+  "private": true,
+  "license": "MIT",
+  "author": "Louis CJ",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Tomchen070814/ADC-Noise-Lab-.git"
+  },
+  "homepage": "https://github.com/Tomchen070814/ADC-Noise-Lab-",
+  "bugs": {
+    "url": "https://github.com/Tomchen070814/ADC-Noise-Lab-/issues"
+  },
+  "keywords": [
+    "adc",
+    "fft",
+    "welch",
+    "psd",
+    "asd",
+    "noise-analysis",
+    "keysight"
+  ],
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build:web": "vite build",
+    "build:windows": "npm run build:web && mkdir -p release && node scripts/prepare-bun-target.mjs && BUN_INSTALL_CACHE_DIR=node_modules/.cache bun build desktop/server.ts --compile --target=bun-windows-x64-baseline --outfile release/ADC-Noise-Lab-Windows-x64.exe && node scripts/set-gui-subsystem.mjs release/ADC-Noise-Lab-Windows-x64.exe",
+    "typecheck": "tsc --noEmit",
+    "test:csv": "bun scripts/test-csv-import.ts",
+    "check": "npm run typecheck && npm run test:csv && npm run build:web"
+  },
+  "dependencies": {
+    "react": "19.2.6",
+    "react-dom": "19.2.6"
+  },
+  "devDependencies": {
+    "@oven/bun-windows-x64-baseline": "^1.3.14",
+    "@types/react": "19.2.14",
+    "@types/react-dom": "19.2.3",
+    "@vitejs/plugin-react": "6.0.2",
+    "bun": "1.3.14",
+    "typescript": "5.9.3",
+    "vite": "8.0.13"
+  }
+}
